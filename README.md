@@ -61,8 +61,8 @@ Your Appwrite collection should contain these attributes (with read/create/updat
 | `movie_id` | Integer | Anime `mal_id` from the Tenrai API |
 | `poster_url` | String | Cover image URL |
 
-> [!IMPORTANT]
-> All four `VITE_APPWRITE_*` variables are required at runtime/build time. The Appwrite client initializes at module load (`src/appwrite.js`) and throws `Endpoint must be a valid string` if `VITE_APPWRITE_ENDPOINT` is missing or empty.
+> [!NOTE]
+> Appwrite is **optional**. If any `VITE_APPWRITE_*` variable is missing or empty, the Appwrite client initialization is skipped — the **Trending Animes** shelf won't be displayed, while popular browsing, debounced search, and infinite scroll continue to work normally.
 
 ---
 
@@ -114,7 +114,7 @@ docker compose down
 ### Using Docker CLI
 
 ```bash
-# Build
+# Build (with Appwrite trending enabled)
 docker build \
   --build-arg VITE_APPWRITE_ENDPOINT="https://cloud.appwrite.io/v1" \
   --build-arg VITE_APPWRITE_PROJECT_ID="your_project_id" \
@@ -125,6 +125,8 @@ docker build \
 # Run
 docker run -d -p 8080:80 --name anifind anifind
 ```
+
+*(You can omit `--env-file .env.local` in Docker Compose or the `--build-arg` flags above to run without the Appwrite-backed trending shelf.)*
 
 ---
 
