@@ -1,0 +1,26 @@
+node_modules
+dist
+dist-ssr
+.git
+.gitignore
+
+# Environment files (keep real credentials out of the build context)
+.env
+.env.*
+!.env.example
+
+# Logs and editor files
+logs
+*.log
+npm-debug.log*
+.vscode
+.idea
+.DS_Store
+*.local
+
+# Docs, assets not needed in bundle, and container config
+README.md
+github banner
+Dockerfile
+docker-compose.yml
+.dockerignore
